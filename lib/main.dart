@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-
 import 'foodMenu.dart';
 
 void main() {
@@ -37,14 +36,35 @@ class _MyHomePageState extends State<MyHomePage> {
     foodMenu("ต้มยำกุ้ง", "70 บาท"),
     foodMenu("ผัดซีอิ๋ว", "50 บาท"),
     foodMenu("ยำรวมมิตรทะเล", "80 บาท"),
+    foodMenu("โจ๊กหมูไข่ลวก", "50 บาท"),
+    foodMenu("ข้าวซอยไก่", "60 บาท"),
+    foodMenu("กิมจิ", "49 บาท"),
+    foodMenu("ข้าวผัดไข่", "50 บาท"),
+    foodMenu("คะน้าหมูกรอบ", "60 บาท"),
+    foodMenu("แกงส้มกุ้งชะอม", "70 บาท"),
+    foodMenu("ไก่ย่าง", "49 บาท"),
+    foodMenu("ข้าวคลุกกะปิ", "50 บาท"),
+    foodMenu("ผัดไทยกุ้งสด", "60 บาท"),
+    foodMenu("ส้มตำปลาร้า", "45 บาท"),
+    foodMenu("ข้าวต้ม", "30 บาท"),
+    foodMenu("ข้าวหน้าลาบ", "50 บาท"),
+    foodMenu("ข้าวทะเลผัดผงกะหรี่", "60 บาท"),
+    foodMenu("ข้าวมันไก่", "50 บาท"),
+    foodMenu("ไก่ทอดหาดใหญ่", "59 บาท"),
+    foodMenu("ก๋วยเตี๋ยวไก่มะระ", "50 บาท"),
+    foodMenu("ยำมาม่า", "60 บาท")
   ];
 
-  // int number = 0;
-  // void _incrementCounter() {
-  //   setState(() {
-  //     number++;
-  //   });
-  // }
+  // ตัวแปรเก็บราคารวม
+  int totalPrice = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    for (var food in menu) {
+      totalPrice += int.parse(food.price.replaceAll(" บาท", ""));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,50 +73,53 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
       ),
-      body: Center(
-        child: ListView.builder(
-          itemCount: menu.length,
-          itemBuilder: (BuildContext context, int index) {
-            foodMenu food = menu[index];
-            return ListTile(
-              leading: Icon(Icons.add_shopping_cart),
-              title: Text("เมนูที่ ${index + 1}", style: TextStyle(fontSize: 25)),
-              subtitle: Text(food.name + " ราคา " + food.price,
-              style: TextStyle(fontSize: 20, color: Colors.red))
-            );
-          },
-        ),
+      body: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.all(16.0),
+            child: RichText(
+              text: TextSpan(
+                style: TextStyle(
+                  fontSize: 25,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
+                children: [
+                  TextSpan(text: "ร้านนี้มี "),
+                  TextSpan(
+                    text: "${menu.length}",
+                    style: TextStyle(color: Colors.deepOrange),
+                  ),
+                  TextSpan(text: " เมนู\nรวมราคาทุกเมนู เท่ากับ "),
+                  TextSpan(
+                    text: "$totalPrice",
+                    style: TextStyle(color: Colors.green),
+                  ),
+                  TextSpan(text: " บาท "),
+                ],
+              ),
+            ),
+          ),
+
+          Expanded(
+            child: ListView.builder(
+              itemCount: menu.length,
+              itemBuilder: (BuildContext context, int index) {
+                foodMenu food = menu[index];
+                return ListTile(
+                  leading: Icon(Icons.add_shopping_cart),
+                  title: Text("เมนูที่ ${index + 1}",
+                      style: TextStyle(fontSize: 25)),
+                  subtitle: Text(
+                    food.name + " ราคา " + food.price,
+                    style: TextStyle(fontSize: 20, color: Colors.red),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
       ),
-      // floatingActionButton: FloatingActionButton(
-      //   onPressed: _incrementCounter,
-      //   tooltip: 'Increment',
-      //   child: const Icon(Icons.add),
-      // ),
     );
   }
-
-  // List<Widget> getData(int countList) {
-  //   List<Widget> data = [];
-
-  //   data.add(
-  //     const Text(
-  //       'กดปุ่ม เพื่อค่า ตัวเลข',
-  //       style: TextStyle(fontSize: 30, color: Color.fromARGB(255, 255, 0, 0)),
-  //     ),
-  //   );
-
-  // data.add(
-  //   Text('$number', style: Theme.of(context).textTheme.headlineMedium),
-  // );
-
-  // data.add(Text("ทดสอบ List"));
-  // data.add(Text("ทดสอบ List"));
-  // for (var i = 1; i <= countList; i++) {
-  //   var menu = ListTile(
-  //     title: Text("เมนูที่ $i"),
-  //     subtitle: Text("หัวข้อย่อยที่ $i"),
-  //   );
-  //   data.add(menu);
-  // }
-  // return data;
 }
