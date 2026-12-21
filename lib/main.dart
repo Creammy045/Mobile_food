@@ -31,7 +31,7 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   List<foodMenu> menu = [
-    foodMenu("กะเพราหมูไข่ดาว", "60 บาท"),
+    foodMenu("กะเพราหมูไข่ดาว", "60 บาท", "assets/images/กระเพรา.jpg"),
     foodMenu("ไข่เจียวมะเขือเทศ", "49 บาท"),
     foodMenu("ต้มยำกุ้ง", "70 บาท"),
     foodMenu("ผัดซีอิ๋ว", "50 บาท"),
