@@ -32,27 +32,27 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   List<foodMenu> menu = [
     foodMenu("กะเพราหมูไข่ดาว", "60 บาท", "assets/images/กระเพรา.jpg"),
-    foodMenu("ไข่เจียวมะเขือเทศ", "49 บาท"),
-    foodMenu("ต้มยำกุ้ง", "70 บาท"),
-    foodMenu("ผัดซีอิ๋ว", "50 บาท"),
-    foodMenu("ยำรวมมิตรทะเล", "80 บาท"),
-    foodMenu("โจ๊กหมูไข่ลวก", "50 บาท"),
-    foodMenu("ข้าวซอยไก่", "60 บาท"),
-    foodMenu("กิมจิ", "49 บาท"),
-    foodMenu("ข้าวผัดไข่", "50 บาท"),
-    foodMenu("คะน้าหมูกรอบ", "60 บาท"),
-    foodMenu("แกงส้มกุ้งชะอม", "70 บาท"),
-    foodMenu("ไก่ย่าง", "49 บาท"),
-    foodMenu("ข้าวคลุกกะปิ", "50 บาท"),
-    foodMenu("ผัดไทยกุ้งสด", "60 บาท"),
-    foodMenu("ส้มตำปลาร้า", "45 บาท"),
-    foodMenu("ข้าวต้ม", "30 บาท"),
-    foodMenu("ข้าวหน้าลาบ", "50 บาท"),
-    foodMenu("ข้าวทะเลผัดผงกะหรี่", "60 บาท"),
-    foodMenu("ข้าวมันไก่", "50 บาท"),
-    foodMenu("ไก่ทอดหาดใหญ่", "59 บาท"),
-    foodMenu("ก๋วยเตี๋ยวไก่มะระ", "50 บาท"),
-    foodMenu("ยำมาม่า", "60 บาท")
+    foodMenu("ไข่เจียวมะเขือเทศ", "49 บาท", "assets/images/ไข่เทศ.jpg"),
+    foodMenu("ต้มยำกุ้ง", "70 บาท", "assets/images/ต้มยำกุ้ง.jpg"),
+    foodMenu("ผัดซีอิ๋ว", "50 บาท", "assets/images/ผัดซีอิ๋ว.jpg"),
+    foodMenu("ยำรวมมิตรทะเล", "80 บาท", "assets/images/ยำรวม.jpg"),
+    foodMenu("โจ๊กหมูไข่ลวก", "50 บาท", "assets/images/โจ๊ก.jpg"),
+    foodMenu("ข้าวซอยไก่", "60 บาท", "assets/images/ข้าวซอย.jpg"),
+    foodMenu("กิมจิ", "49 บาท", "assets/images/กิมจิ.jpg"),
+    foodMenu("ข้าวผัดไข่", "50 บาท", "assets/images/ข้าวผัดไข่.jpg"),
+    foodMenu("คะน้าหมูกรอบ", "60 บาท", "assets/images/คะน้าหมูกรอบ.jpg"),
+    foodMenu("แกงส้มกุ้งชะอม", "70 บาท", "assets/images/แกงส้ม.jpg"),
+    foodMenu("ไก่ย่าง", "49 บาท", "assets/images/ไก่ย่าง.jpg"),
+    foodMenu("ข้าวคลุกกะปิ", "50 บาท", "assets/images/ข้าวคลุกกะปิ.jpg"),
+    foodMenu("ผัดไทยกุ้งสด", "60 บาท", "assets/images/ผัดไทย.jpg"),
+    foodMenu("ส้มตำปลาร้า", "45 บาท", "assets/images/ส้มตำไทย.jpg"),
+    // foodMenu("ข้าวต้ม", "30 บาท"),
+    // foodMenu("ข้าวหน้าลาบ", "50 บาท"),
+    // foodMenu("ข้าวทะเลผัดผงกะหรี่", "60 บาท"),
+    // foodMenu("ข้าวมันไก่", "50 บาท"),
+    // foodMenu("ไก่ทอดหาดใหญ่", "59 บาท"),
+    // foodMenu("ก๋วยเตี๋ยวไก่มะระ", "50 บาท"),
+    // foodMenu("ยำมาม่า", "60 บาท")
   ];
 
   // ตัวแปรเก็บราคารวม
@@ -108,10 +108,11 @@ class _MyHomePageState extends State<MyHomePage> {
                 foodMenu food = menu[index];
                 return ListTile(
                   leading: Icon(Icons.add_shopping_cart),
-                  title: Text("เมนูที่ ${index + 1}",
+                  title: Text(
+                    "${index + 1}" + "." + food.name,
                       style: TextStyle(fontSize: 25)),
                   subtitle: Text(
-                    food.name + " ราคา " + food.price,
+                    " ราคา " + food.price,
                     style: TextStyle(fontSize: 20, color: Colors.red),
                   ),
                 );
