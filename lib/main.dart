@@ -106,15 +106,35 @@ class _MyHomePageState extends State<MyHomePage> {
               itemCount: menu.length,
               itemBuilder: (BuildContext context, int index) {
                 foodMenu food = menu[index];
+
                 return ListTile(
-                  leading: Icon(Icons.add_shopping_cart),
+                  // leading: Icon(Icons.add_shopping_cart),
+                  leading: Image.asset(food.img),
+
+                  // ชื่ออาหาร
                   title: Text(
-                    "${index + 1}" + "." + food.name,
+                    "${index + 1}.${food.name}",
                       style: TextStyle(fontSize: 25)),
+
+                  // ราคาอาหาร
                   subtitle: Text(
-                    " ราคา " + food.price,
+                    " ราคา ${food.price}",
                     style: TextStyle(fontSize: 20, color: Colors.red),
                   ),
+                  
+                  // เมื่อคลิกเลือกเมนูอาหาร
+                  onTap: () {
+                    print("คุณเลือกเมนู คือ ${food.name}");
+                    AlertDialog alert = AlertDialog(
+                      title: Text("คุณเลือกเมนู คือ ${food.name}")
+                    );
+                    showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return alert;
+                      },
+                    );
+                  },
                 );
               },
             ),
